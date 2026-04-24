@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    color: #e2e8f0;
+    font-family: 'Segoe UI', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
+#container {
+    max-width: 600px;
+    text-align: center;
+    padding: 30px;
+}
+
+h1 {
+    font-size: 34px;
+    margin-bottom: 20px;
+}
+
+#text {
+    font-size: 20px;
+    line-height: 1.8;
+    min-height: 150px;
+    white-space: pre-line;
+}
+
+button {
+    margin-top: 30px;
+    padding: 12px 25px;
+    font-size: 16px;
+    background: #f43f5e;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #e11d48;
+}
+</style>
+</head>
+
+<body>
+
+<div id="container">
+    <h1>Hey ❤️</h1>
+    <div id="text"></div>
+    <button onclick="start()">Read this…</button>
+</div>
+
+<audio id="bgm" loop>
+    <source src="your-music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const messages = [
+"Hey… konjam pesalama… ❤️",
+
+"Nee ippo romba kovama irukka nu enakku theriyum… and honestly, adhu correct dhaan.",
+
+"Naan pannadhu unakku hurt aagum than ennaku  puriyuthu",
+
+"Unna hurt panna naan intend pannala… but still nadandhuchu… adhu en mistake",
+
+"Naan justify panna try panna maaten… naan thappa panninen",
+
+"Nee enakku romba mukkiyam… adha vida edhuvum illa",
+
+"Indha small fight kaga ivolo sanda venuma",
+
+"summa sagaporen nu sonna kovam varum athan ipdi pesiten",
+
+"Unakku time venumna eduthu… naan wait panren",
+
+"But please… namma idha seri pannalam nu nenaichu paru…",
+
+"I’m really sorry… ❤️"
+];
+
+let i = 0;
+let j = 0;
+let currentText = "";
+let isTyping = false;
+
+function start() {
+    document.querySelector("button").style.display = "none";
+    document.getElementById("bgm").play().catch(()=>{});
+    typeLine();
+}
+
+function typeLine() {
+    if (i >= messages.length) return;
+
+    isTyping = true;
+    let line = messages[i];
+    j = 0;
+
+    let interval = setInterval(() => {
+        currentText += line[j];
+        document.getElementById("text").innerText = currentText;
+        j++;
+
+        if (j >= line.length) {
+            clearInterval(interval);
+            currentText += "\n\n";
+            i++;
+            isTyping = false;
+            setTimeout(typeLine, 1200);
+        }
+    }, 35);
+}
+</script>
+
+</body>
+</html>
